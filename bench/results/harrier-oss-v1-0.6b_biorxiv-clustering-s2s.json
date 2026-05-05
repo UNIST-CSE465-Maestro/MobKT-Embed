@@ -1,0 +1,16 @@
+{
+  "model": "harrier-oss-v1-0.6b",
+  "dataset": "biorxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 53787,
+  "encode_seconds": 317.49869655352086,
+  "encode_throughput": 169.40856949607385,
+  "total_seconds": 319.94991850852966,
+  "metrics": {
+    "n_sets": 1,
+    "v_measure_mean": 0.3753930914086527,
+    "v_measure_std": 0.0
+  }
+}

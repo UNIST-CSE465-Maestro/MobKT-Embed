@@ -1,0 +1,16 @@
+{
+  "model": "F2LLM-v2-0.6B",
+  "dataset": "medrxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 17647,
+  "encode_seconds": 116.05339980125427,
+  "encode_throughput": 152.05931088810098,
+  "total_seconds": 119.76800632476807,
+  "metrics": {
+    "n_sets": 1,
+    "v_measure_mean": 0.3542479553354849,
+    "v_measure_std": 0.0
+  }
+}

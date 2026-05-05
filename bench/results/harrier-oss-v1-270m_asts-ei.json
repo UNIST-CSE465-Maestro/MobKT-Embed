@@ -1,0 +1,28 @@
+{
+  "model": "harrier-oss-v1-270m",
+  "dataset": "asts-ei",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 640,
+  "n_encoded": 2992,
+  "encode_seconds": 24.872172356583178,
+  "encode_throughput": 120.29508147116374,
+  "total_seconds": 24.95204520225525,
+  "metrics": {
+    "question": {
+      "n": 610,
+      "spearman": 0.612965201677933,
+      "pearson": 0.6903018908810642
+    },
+    "options": {
+      "n": 610,
+      "spearman": 0.4610486163886288,
+      "pearson": 0.5627188934996431
+    },
+    "story": {
+      "n": 276,
+      "spearman": 0.597724896033402,
+      "pearson": 0.7050409969657648
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "F2LLM-v2-0.6B",
+  "dataset": "biorxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 53787,
+  "encode_seconds": 305.2643219260499,
+  "encode_throughput": 176.19812122371076,
+  "total_seconds": 307.87788558006287,
+  "metrics": {
+    "n_sets": 1,
+    "v_measure_mean": 0.47090683523352367,
+    "v_measure_std": 0.0
+  }
+}

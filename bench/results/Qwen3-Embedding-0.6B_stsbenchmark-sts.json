@@ -1,0 +1,16 @@
+{
+  "model": "Qwen3-Embedding-0.6B",
+  "dataset": "stsbenchmark-sts",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 2758,
+  "encode_seconds": 11.181595960631967,
+  "encode_throughput": 246.65530839339343,
+  "total_seconds": 11.189716100692749,
+  "metrics": {
+    "n": 1379,
+    "spearman": 0.845949465985173,
+    "pearson": 0.842583826468737
+  }
+}

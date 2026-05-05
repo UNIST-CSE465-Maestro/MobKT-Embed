@@ -1,0 +1,16 @@
+{
+  "model": "harrier-oss-v1-270m",
+  "dataset": "medrxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 640,
+  "n_encoded": 17647,
+  "encode_seconds": 34.929859354160726,
+  "encode_throughput": 505.2124550824436,
+  "total_seconds": 37.264957427978516,
+  "metrics": {
+    "n_sets": 1,
+    "v_measure_mean": 0.30186798024166517,
+    "v_measure_std": 0.0
+  }
+}

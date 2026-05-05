@@ -1,0 +1,16 @@
+{
+  "model": "Qwen3-Embedding-0.6B",
+  "dataset": "arxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 30994,
+  "encode_seconds": 156.4847594210878,
+  "encode_throughput": 198.064016679079,
+  "total_seconds": 214.27052521705627,
+  "metrics": {
+    "n_sets": 31,
+    "v_measure_mean": 0.517232273833094,
+    "v_measure_std": 0.1671146451779591
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "harrier-oss-v1-0.6b",
+  "dataset": "arxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 30994,
+  "encode_seconds": 160.16252555977553,
+  "encode_throughput": 193.51592947023354,
+  "total_seconds": 217.46897149085999,
+  "metrics": {
+    "n_sets": 31,
+    "v_measure_mean": 0.49989325674696555,
+    "v_measure_std": 0.17112473095490013
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "Qwen3-Embedding-0.6B",
+  "dataset": "biorxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 53787,
+  "encode_seconds": 318.2850242750719,
+  "encode_throughput": 168.99004319322162,
+  "total_seconds": 320.6813793182373,
+  "metrics": {
+    "n_sets": 1,
+    "v_measure_mean": 0.3552308446880969,
+    "v_measure_std": 0.0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "Qwen3-Embedding-4B",
+  "dataset": "medrxiv-clustering-s2s",
+  "batch_size": 2,
+  "cap_per_job": 1000,
+  "dim": 2560,
+  "n_encoded": 17647,
+  "encode_seconds": 1459.8590807970613,
+  "encode_throughput": 12.088153049926573,
+  "total_seconds": 1467.6438851356506,
+  "metrics": {
+    "n_sets": 1,
+    "v_measure_mean": 0.3066634625442073,
+    "v_measure_std": 0.0
+  }
+}

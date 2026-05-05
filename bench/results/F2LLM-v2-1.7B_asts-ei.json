@@ -1,0 +1,28 @@
+{
+  "model": "F2LLM-v2-1.7B",
+  "dataset": "asts-ei",
+  "batch_size": 8,
+  "cap_per_job": 1000,
+  "dim": 2048,
+  "n_encoded": 2992,
+  "encode_seconds": 246.46609227731824,
+  "encode_throughput": 12.139600917733816,
+  "total_seconds": 246.54821395874023,
+  "metrics": {
+    "question": {
+      "n": 610,
+      "spearman": 0.529325946420486,
+      "pearson": 0.6383001774785766
+    },
+    "options": {
+      "n": 610,
+      "spearman": 0.4282836854532861,
+      "pearson": 0.5859429492560014
+    },
+    "story": {
+      "n": 276,
+      "spearman": 0.46281921849233976,
+      "pearson": 0.6133070996428045
+    }
+  }
+}

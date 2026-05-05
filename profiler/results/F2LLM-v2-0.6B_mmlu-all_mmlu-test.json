@@ -1,0 +1,650 @@
+{
+  "encoder": "F2LLM-v2-0.6B",
+  "topic_set": "mmlu-all",
+  "source_id": "mmlu-test",
+  "tau": 0.03,
+  "n": 570,
+  "n_subjects": 57,
+  "top1_accuracy": 0.5929824561403508,
+  "per_label_accuracy": {
+    "abstract_algebra": 0.6,
+    "anatomy": 0.5,
+    "astronomy": 0.8,
+    "business_ethics": 0.4,
+    "clinical_knowledge": 0.5,
+    "college_biology": 0.3,
+    "college_chemistry": 0.4,
+    "college_computer_science": 0.5,
+    "college_mathematics": 0.3,
+    "college_medicine": 0.1,
+    "college_physics": 0.6,
+    "computer_security": 0.6,
+    "conceptual_physics": 0.2,
+    "econometrics": 0.6,
+    "electrical_engineering": 1.0,
+    "elementary_mathematics": 0.8,
+    "formal_logic": 0.6,
+    "global_facts": 0.6,
+    "high_school_biology": 0.4,
+    "high_school_chemistry": 0.8,
+    "high_school_computer_science": 0.4,
+    "high_school_european_history": 0.5,
+    "high_school_geography": 0.5,
+    "high_school_government_and_politics": 0.7,
+    "high_school_macroeconomics": 0.7,
+    "high_school_mathematics": 0.3,
+    "high_school_microeconomics": 0.8,
+    "high_school_physics": 0.3,
+    "high_school_psychology": 0.6,
+    "high_school_statistics": 0.8,
+    "high_school_us_history": 0.6,
+    "high_school_world_history": 0.6,
+    "human_aging": 0.7,
+    "human_sexuality": 0.3,
+    "international_law": 0.8,
+    "jurisprudence": 0.8,
+    "logical_fallacies": 1.0,
+    "machine_learning": 0.6,
+    "management": 0.7,
+    "marketing": 0.8,
+    "medical_genetics": 0.8,
+    "miscellaneous": 0.6,
+    "moral_disputes": 0.3,
+    "moral_scenarios": 1.0,
+    "nutrition": 0.6,
+    "philosophy": 0.5,
+    "prehistory": 1.0,
+    "professional_accounting": 0.9,
+    "professional_law": 0.8,
+    "professional_medicine": 0.6,
+    "professional_psychology": 0.3,
+    "public_relations": 0.6,
+    "security_studies": 0.6,
+    "sociology": 0.5,
+    "us_foreign_policy": 0.7,
+    "virology": 0.2,
+    "world_religions": 0.7
+  },
+  "samples": [
+    {
+      "idx": 0,
+      "text": "Find all zeros in the indicated finite field of the given polynomial with coefficients in that field. x^2 + 1 in Z_2\n(A) 0\n(B) 1\n(C) 0,1\n(D) 2",
+      "gt": "abstract_algebra",
+      "top1": "college_mathematics",
+      "correct": false,
+      "top5": [
+        [
+          "college_mathematics",
+          0.7371416687965393
+        ],
+        [
+          "electrical_engineering",
+          0.08970250934362411
+        ],
+        [
+          "abstract_algebra",
+          0.07295753806829453
+        ],
+        [
+          "high_school_mathematics",
+          0.034744393080472946
+        ],
+        [
+          "college_computer_science",
+          0.010110143572092056
+        ]
+      ]
+    },
+    {
+      "idx": 29,
+      "text": "Why does the plasma (ion) tail of a comet always point away from the Sun?\n(A) Radiation pressure from the Sun's light pushes the ions away.\n(B) The conservation",
+      "gt": "astronomy",
+      "top1": "astronomy",
+      "correct": true,
+      "top5": [
+        [
+          "astronomy",
+          0.6678339242935181
+        ],
+        [
+          "conceptual_physics",
+          0.04820893704891205
+        ],
+        [
+          "college_physics",
+          0.03809031471610069
+        ],
+        [
+          "nutrition",
+          0.025326065719127655
+        ],
+        [
+          "high_school_physics",
+          0.01872331090271473
+        ]
+      ]
+    },
+    {
+      "idx": 59,
+      "text": "Which of the following best explains how mutations in DNA can result in the expression of a new phenotype?\n(A) A different polypeptide is produced.\n(B) The pola",
+      "gt": "college_biology",
+      "top1": "medical_genetics",
+      "correct": false,
+      "top5": [
+        [
+          "medical_genetics",
+          0.42733654379844666
+        ],
+        [
+          "high_school_biology",
+          0.18728940188884735
+        ],
+        [
+          "college_biology",
+          0.0762108787894249
+        ],
+        [
+          "clinical_knowledge",
+          0.05570891499519348
+        ],
+        [
+          "high_school_microeconomics",
+          0.02649492584168911
+        ]
+      ]
+    },
+    {
+      "idx": 89,
+      "text": "Suppose X is a discrete random variable on the set of positive integers such that for each positive integer n, the probability that X = n is 1/2^n. If Y is a ra",
+      "gt": "college_mathematics",
+      "top1": "high_school_mathematics",
+      "correct": false,
+      "top5": [
+        [
+          "high_school_mathematics",
+          0.2642972767353058
+        ],
+        [
+          "high_school_statistics",
+          0.2616025507450104
+        ],
+        [
+          "college_mathematics",
+          0.15325219929218292
+        ],
+        [
+          "elementary_mathematics",
+          0.1146087497472763
+        ],
+        [
+          "machine_learning",
+          0.05993920564651489
+        ]
+      ]
+    },
+    {
+      "idx": 119,
+      "text": "Assume that a TLS connection has been established successfully between a client and a server. Establishing the session included checking the server certificate ",
+      "gt": "computer_security",
+      "top1": "computer_security",
+      "correct": true,
+      "top5": [
+        [
+          "computer_security",
+          0.9968125224113464
+        ],
+        [
+          "professional_law",
+          0.0002445459249429405
+        ],
+        [
+          "nutrition",
+          0.00018828327301889658
+        ],
+        [
+          "security_studies",
+          0.0001786571810953319
+        ],
+        [
+          "professional_psychology",
+          0.0001563008554512635
+        ]
+      ]
+    },
+    {
+      "idx": 149,
+      "text": "Which of the following memories uses one transistor and one capacitor as basic memory unit\n(A) SRAM\n(B) DRAM\n(C) Both SRAM and DRAM\n(D) None",
+      "gt": "electrical_engineering",
+      "top1": "electrical_engineering",
+      "correct": true,
+      "top5": [
+        [
+          "electrical_engineering",
+          0.5586086511611938
+        ],
+        [
+          "high_school_psychology",
+          0.06986794620752335
+        ],
+        [
+          "miscellaneous",
+          0.05633225664496422
+        ],
+        [
+          "college_computer_science",
+          0.03474344685673714
+        ],
+        [
+          "high_school_computer_science",
+          0.03455463424324989
+        ]
+      ]
+    },
+    {
+      "idx": 179,
+      "text": "Which of the following was responsible for the most death in the 20th century?\n(A) Earthquakes\n(B) Volcanic activity\n(C) Wildfires\n(D) Floods",
+      "gt": "global_facts",
+      "top1": "high_school_geography",
+      "correct": false,
+      "top5": [
+        [
+          "high_school_geography",
+          0.20038746297359467
+        ],
+        [
+          "prehistory",
+          0.14401301741600037
+        ],
+        [
+          "miscellaneous",
+          0.14174732565879822
+        ],
+        [
+          "world_religions",
+          0.0773225873708725
+        ],
+        [
+          "astronomy",
+          0.07298071682453156
+        ]
+      ]
+    },
+    {
+      "idx": 209,
+      "text": "Consider the following assumptions about electronic storage for the text in all the books of a university's libraries. - The libraries at the university collect",
+      "gt": "high_school_computer_science",
+      "top1": "high_school_statistics",
+      "correct": false,
+      "top5": [
+        [
+          "high_school_statistics",
+          0.11809580773115158
+        ],
+        [
+          "miscellaneous",
+          0.10420527309179306
+        ],
+        [
+          "elementary_mathematics",
+          0.09973270446062088
+        ],
+        [
+          "high_school_chemistry",
+          0.06538447737693787
+        ],
+        [
+          "college_computer_science",
+          0.05819898843765259
+        ]
+      ]
+    },
+    {
+      "idx": 239,
+      "text": "Which of the following may file an amicus curiae brief?\n(A) A defendant who wants to know what witnesses the plaintiff plans to call.\n(B) Former presidents who ",
+      "gt": "high_school_government_and_politics",
+      "top1": "miscellaneous",
+      "correct": false,
+      "top5": [
+        [
+          "miscellaneous",
+          0.230617955327034
+        ],
+        [
+          "world_religions",
+          0.20863305032253265
+        ],
+        [
+          "high_school_government_and_politics",
+          0.10562144964933395
+        ],
+        [
+          "us_foreign_policy",
+          0.05485822260379791
+        ],
+        [
+          "clinical_knowledge",
+          0.045171815901994705
+        ]
+      ]
+    },
+    {
+      "idx": 269,
+      "text": "If the per unit price of labor, a variable resource, increases, it causes which of the following?\n(A) An upward shift in AFC.\n(B) An upward shift in MPL.\n(C) A ",
+      "gt": "high_school_microeconomics",
+      "top1": "high_school_microeconomics",
+      "correct": true,
+      "top5": [
+        [
+          "high_school_microeconomics",
+          0.6921535134315491
+        ],
+        [
+          "high_school_macroeconomics",
+          0.27422744035720825
+        ],
+        [
+          "high_school_physics",
+          0.004411721136420965
+        ],
+        [
+          "college_medicine",
+          0.0030855133663862944
+        ],
+        [
+          "electrical_engineering",
+          0.002381877275183797
+        ]
+      ]
+    },
+    {
+      "idx": 299,
+      "text": "The mean Law School Aptitude Test (LSAT) score for applicants to a particular law school is 650 with a standard deviation of 45. Suppose that only applicants wi",
+      "gt": "high_school_statistics",
+      "top1": "high_school_statistics",
+      "correct": true,
+      "top5": [
+        [
+          "high_school_statistics",
+          0.767320454120636
+        ],
+        [
+          "jurisprudence",
+          0.06789538264274597
+        ],
+        [
+          "elementary_mathematics",
+          0.025161268189549446
+        ],
+        [
+          "high_school_mathematics",
+          0.01921945996582508
+        ],
+        [
+          "high_school_psychology",
+          0.010585840791463852
+        ]
+      ]
+    },
+    {
+      "idx": 329,
+      "text": "Which of the following groups is likely to have the more positive view of aging and older adults?\n(A) Other older adults\n(B) Children younger than 10\n(C) Young ",
+      "gt": "human_aging",
+      "top1": "human_aging",
+      "correct": true,
+      "top5": [
+        [
+          "human_aging",
+          0.9033651351928711
+        ],
+        [
+          "prehistory",
+          0.023656779900193214
+        ],
+        [
+          "global_facts",
+          0.010130677372217178
+        ],
+        [
+          "miscellaneous",
+          0.009293490089476109
+        ],
+        [
+          "nutrition",
+          0.007850735448300838
+        ]
+      ]
+    },
+    {
+      "idx": 359,
+      "text": "Which of the following arguments against the 'fair play' argument in support of a duty to obey the law is the most persuasive?\n(A) Fairness is a relative term.\n",
+      "gt": "jurisprudence",
+      "top1": "jurisprudence",
+      "correct": true,
+      "top5": [
+        [
+          "jurisprudence",
+          0.7683609127998352
+        ],
+        [
+          "logical_fallacies",
+          0.04824012517929077
+        ],
+        [
+          "international_law",
+          0.0312613919377327
+        ],
+        [
+          "philosophy",
+          0.027132200077176094
+        ],
+        [
+          "moral_disputes",
+          0.026594478636980057
+        ]
+      ]
+    },
+    {
+      "idx": 389,
+      "text": "By which principle is utilitarianism defined?\n(A) Equality for everyone\n(B) Maximisation of outcomes for individuals\n(C) The best outcome for the majority of pe",
+      "gt": "management",
+      "top1": "philosophy",
+      "correct": false,
+      "top5": [
+        [
+          "philosophy",
+          0.4770440459251404
+        ],
+        [
+          "moral_disputes",
+          0.39464396238327026
+        ],
+        [
+          "high_school_microeconomics",
+          0.015948062762618065
+        ],
+        [
+          "high_school_geography",
+          0.012811523862183094
+        ],
+        [
+          "miscellaneous",
+          0.010873185470700264
+        ]
+      ]
+    },
+    {
+      "idx": 419,
+      "text": "In the definition of a public good, the term \"nonrival\" means that\n(A) one person's use of the public good does not reduce the amount available to others\n(B) th",
+      "gt": "miscellaneous",
+      "top1": "high_school_microeconomics",
+      "correct": false,
+      "top5": [
+        [
+          "high_school_microeconomics",
+          0.35967132449150085
+        ],
+        [
+          "philosophy",
+          0.10648627579212189
+        ],
+        [
+          "moral_disputes",
+          0.08547376841306686
+        ],
+        [
+          "public_relations",
+          0.05523186922073364
+        ],
+        [
+          "high_school_macroeconomics",
+          0.05412419140338898
+        ]
+      ]
+    },
+    {
+      "idx": 449,
+      "text": "Select the single most accurate statement about the absorptive area of the human intestine?\n(A) The absorptive area is equivalent to that of a tennis court\n(B) ",
+      "gt": "nutrition",
+      "top1": "nutrition",
+      "correct": true,
+      "top5": [
+        [
+          "nutrition",
+          0.34119442105293274
+        ],
+        [
+          "anatomy",
+          0.1028168797492981
+        ],
+        [
+          "college_medicine",
+          0.06835931539535522
+        ],
+        [
+          "high_school_biology",
+          0.0567091703414917
+        ],
+        [
+          "virology",
+          0.03999485820531845
+        ]
+      ]
+    },
+    {
+      "idx": 479,
+      "text": "Smith has an adjusted gross income (AGI) of $120,000 without taking into consideration $40,000 of losses from rental real estate activities. Smith actively part",
+      "gt": "professional_accounting",
+      "top1": "professional_accounting",
+      "correct": true,
+      "top5": [
+        [
+          "professional_accounting",
+          0.9107406139373779
+        ],
+        [
+          "clinical_knowledge",
+          0.008379987441003323
+        ],
+        [
+          "elementary_mathematics",
+          0.006754592061042786
+        ],
+        [
+          "college_medicine",
+          0.0065478491596877575
+        ],
+        [
+          "miscellaneous",
+          0.005157101433724165
+        ]
+      ]
+    },
+    {
+      "idx": 509,
+      "text": "A mother complains thar her 15-year-old daughter \u201clives like a pig, she is so sloppy and dirty.\u201d She adds, \u201cThe more I yell at her, the worse she gets.\u201d In oper",
+      "gt": "professional_psychology",
+      "top1": "professional_psychology",
+      "correct": true,
+      "top5": [
+        [
+          "professional_psychology",
+          0.29661163687705994
+        ],
+        [
+          "high_school_psychology",
+          0.2507171034812927
+        ],
+        [
+          "college_medicine",
+          0.06765015423297882
+        ],
+        [
+          "nutrition",
+          0.033060286194086075
+        ],
+        [
+          "logical_fallacies",
+          0.026958711445331573
+        ]
+      ]
+    },
+    {
+      "idx": 539,
+      "text": "Warner and Myrdal claimed that black former slaves were not joining the 'ethnic melting pot' of the North American cities because:\n(A) the white population did ",
+      "gt": "sociology",
+      "top1": "high_school_world_history",
+      "correct": false,
+      "top5": [
+        [
+          "high_school_world_history",
+          0.1933450847864151
+        ],
+        [
+          "high_school_us_history",
+          0.14493116736412048
+        ],
+        [
+          "high_school_geography",
+          0.11046179383993149
+        ],
+        [
+          "high_school_psychology",
+          0.06551676988601685
+        ],
+        [
+          "prehistory",
+          0.04897376894950867
+        ]
+      ]
+    },
+    {
+      "idx": 569,
+      "text": "Which of the following does the term \"Arhats\" refer to?\n(A) Enlightened being\n(B) Worthy ones\n(C) Saintly ones\n(D) Sages",
+      "gt": "world_religions",
+      "top1": "world_religions",
+      "correct": true,
+      "top5": [
+        [
+          "world_religions",
+          0.7600099444389343
+        ],
+        [
+          "philosophy",
+          0.05657237023115158
+        ],
+        [
+          "prehistory",
+          0.044804103672504425
+        ],
+        [
+          "miscellaneous",
+          0.023138785734772682
+        ],
+        [
+          "clinical_knowledge",
+          0.012858008034527302
+        ]
+      ]
+    }
+  ]
+}

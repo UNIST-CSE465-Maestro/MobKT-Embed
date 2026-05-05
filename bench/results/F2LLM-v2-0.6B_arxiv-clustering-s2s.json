@@ -1,0 +1,16 @@
+{
+  "model": "F2LLM-v2-0.6B",
+  "dataset": "arxiv-clustering-s2s",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 30994,
+  "encode_seconds": 143.62380953971297,
+  "encode_throughput": 215.79987398558697,
+  "total_seconds": 202.55020260810852,
+  "metrics": {
+    "n_sets": 31,
+    "v_measure_mean": 0.5362383967895556,
+    "v_measure_std": 0.16635866272718675
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "Qwen3-Embedding-0.6B",
+  "dataset": "asts-ei",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 1024,
+  "n_encoded": 2992,
+  "encode_seconds": 97.67409749981016,
+  "encode_throughput": 30.632481656723936,
+  "total_seconds": 97.75501346588135,
+  "metrics": {
+    "question": {
+      "n": 610,
+      "spearman": 0.5992540172955717,
+      "pearson": 0.6782809140232752
+    },
+    "options": {
+      "n": 610,
+      "spearman": 0.385167689483396,
+      "pearson": 0.509009858457828
+    },
+    "story": {
+      "n": 276,
+      "spearman": 0.42882176045078396,
+      "pearson": 0.5957152823115172
+    }
+  }
+}

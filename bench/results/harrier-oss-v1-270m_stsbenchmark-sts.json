@@ -1,0 +1,16 @@
+{
+  "model": "harrier-oss-v1-270m",
+  "dataset": "stsbenchmark-sts",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 640,
+  "n_encoded": 2758,
+  "encode_seconds": 4.623445801436901,
+  "encode_throughput": 596.5247822615014,
+  "total_seconds": 4.630955219268799,
+  "metrics": {
+    "n": 1379,
+    "spearman": 0.8149902395658816,
+    "pearson": 0.8217862738315124
+  }
+}

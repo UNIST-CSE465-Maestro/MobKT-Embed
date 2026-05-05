@@ -1,0 +1,16 @@
+{
+  "model": "F2LLM-v2-160M",
+  "dataset": "stsbenchmark-sts",
+  "batch_size": 16,
+  "cap_per_job": 1000,
+  "dim": 640,
+  "n_encoded": 2758,
+  "encode_seconds": 2.571540121920407,
+  "encode_throughput": 1072.5090293128876,
+  "total_seconds": 2.57883620262146,
+  "metrics": {
+    "n": 1379,
+    "spearman": 0.8217474204634392,
+    "pearson": 0.8161821138162146
+  }
+}
