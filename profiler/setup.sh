@@ -1,12 +1,13 @@
 #!/bin/bash
-mkdir -p datasets results ceontroids
+mkdir -p datasets results centroids
 uv sync
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# huggingface dataset (2026-05-05)
+# huggingface dataset (2026-05-06)
 REPO_LIST=(
   "cais/mmlu"
+  "HuggingFaceTB/openstax_paragraphs"
 )
 
 for repo in "${REPO_LIST[@]}"; do

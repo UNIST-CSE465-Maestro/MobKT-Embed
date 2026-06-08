@@ -1,0 +1,15 @@
+# local-only
+.local/
+samples/
+server/
+ch16/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# notes/reports stay local; README is the only tracked md outside outputs/
+*.md
+!README.md

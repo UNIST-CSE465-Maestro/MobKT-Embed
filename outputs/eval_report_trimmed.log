@@ -1,0 +1,47 @@
+# Eval Report (trimmed: 5-fold held-out, sorted by top-1)
+
+> Source: `eval_report.log`. Sanity (in-sample) section omitted.
+
+- Eligible KCs (>= 3 unique prompts): 35
+- Test prompts: 235
+- Prediction space: eligible 35 centroids
+- Fold split: stratified per-KC (greedy smallest-first)
+- GMS (for `gms` method): recomputed per fold from training prompts
+
+## Top 10 by held-out top-1
+
+| Instruction | Encoder | Method | top-1 | top-3 | top-5 | uKC top-1 | n |
+|---|---|---|---:|---:|---:|---:|---:|
+| C | Qwen3-Embedding-4B | knn_1 | 0.647 | 0.838 | 0.915 | 34/35 | 235 |
+| B | F2LLM-v2-1.7B | knn_1 | 0.638 | 0.860 | 0.923 | 35/35 | 235 |
+| B | F2LLM-v2-4B | knn_1 | 0.634 | 0.868 | 0.923 | 34/35 | 235 |
+| A | F2LLM-v2-4B | knn_1 | 0.630 | 0.864 | 0.923 | 34/35 | 235 |
+| C | F2LLM-v2-4B | knn_1 | 0.630 | 0.851 | 0.906 | 34/35 | 235 |
+| D | F2LLM-v2-4B | knn_1 | 0.626 | 0.864 | 0.919 | 35/35 | 235 |
+| A | F2LLM-v2-1.7B | knn_1 | 0.621 | 0.834 | 0.911 | 34/35 | 235 |
+| B | Qwen3-Embedding-0.6B | knn_1 | 0.621 | 0.860 | 0.898 | 35/35 | 235 |
+| E | F2LLM-v2-4B | knn_1 | 0.617 | 0.834 | 0.898 | 35/35 | 235 |
+| B | Qwen3-Embedding-4B | knn_1 | 0.617 | 0.860 | 0.915 | 34/35 | 235 |
+
+## Best per encoder
+
+| Instruction | Encoder | Method | top-1 | top-3 | top-5 | uKC top-1 | n |
+|---|---|---|---:|---:|---:|---:|---:|
+| C | Qwen3-Embedding-4B | knn_1 | 0.647 | 0.838 | 0.915 | 34/35 | 235 |
+| B | F2LLM-v2-1.7B | knn_1 | 0.638 | 0.860 | 0.923 | 35/35 | 235 |
+| B | F2LLM-v2-4B | knn_1 | 0.634 | 0.868 | 0.923 | 34/35 | 235 |
+| B | Qwen3-Embedding-0.6B | knn_1 | 0.621 | 0.860 | 0.898 | 35/35 | 235 |
+| B | F2LLM-v2-0.6B | median | 0.600 | 0.826 | 0.915 | 34/35 | 235 |
+| E | harrier-oss-v1-0.6b | knn_1 | 0.587 | 0.804 | 0.889 | 33/35 | 235 |
+| A | F2LLM-v2-330M | median | 0.579 | 0.830 | 0.902 | 34/35 | 235 |
+| E | harrier-oss-v1-270m | median | 0.570 | 0.791 | 0.877 | 34/35 | 235 |
+| B | F2LLM-v2-160M | median | 0.562 | 0.796 | 0.881 | 35/35 | 235 |
+
+## Best per method
+
+| Instruction | Encoder | Method | top-1 | top-3 | top-5 | uKC top-1 | n |
+|---|---|---|---:|---:|---:|---:|---:|
+| C | Qwen3-Embedding-4B | knn_1 | 0.647 | 0.838 | 0.915 | 34/35 | 235 |
+| C | F2LLM-v2-4B | median | 0.613 | 0.809 | 0.877 | 33/35 | 235 |
+| B | F2LLM-v2-0.6B | gms | 0.591 | 0.826 | 0.889 | 35/35 | 235 |
+| B | F2LLM-v2-4B | baseline | 0.591 | 0.838 | 0.898 | 35/35 | 235 |

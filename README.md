@@ -91,22 +91,30 @@ D3-3. Concept 의 독립 가정이 심하게 깨지는 경우?
 - Statics2011 도 비슷한 문제가 발생할 것으로 생각됨
 - Negative Pair 를 추출해서 추가 학습 돌리면 될 듯 (Supervised SimCSE 방법론)
 
+> Updated: 260607
+D4. 클래스별 Centroid보다 per-prompt 매칭(KNN)이 확실한 우위에 있음
+
 ## Pipeline
+> Updated: 260607
 ```mermaid
 flowchart TD
-    Src[Original Text] -. split .-> S[Sentences]
-    S --> Enc[Encoder]
-    Enc -. embedding vector .-> Con[Concept Centroids]
-    Con -. cosine similarity .-> Prof[softmax profile]
-  
-    User[User-Selected Region] --> Minsup
-    Prof --> LLM
-    S --> Minsup[Minimum Superset] --> LLM
-    LLM --> Q[Quiz]
-    Q --> QProf[Quiz profile]
-  
-    Prof --> V{Verification}
-    QProf --> V
+ 	 subgraph PP["Preprocessing"]
+	     PDF["Raw PDF"] -. Extract .-> CNT
+	     subgraph CNT["Content"]
+			   CNT1["Text"]
+			   CNT2["VLM Description of Image"]
+				CNT3["Text/Image bbox"]
+		  end
+	     CNT1 --> MD
+     	  CNT2 --> MD
+	     MD["Markdown"] --> SS["Sentence Segmentation"]
+	     subgraph CP["Concept Profiler"]
+		      SS -. Embedding Model .-> CS
+	      	DS[("Sentence-Concept Corpus")] -. Embedding Model .-> CS
+		      CS["Cosine Similarity"] -. Top-K .-> RC["Related Concepts"]
+	     end
+	     RC -. Confidence Filtering .-> CTS["Concept-Tagged Sentences"]
+    end
 ```
 
 ---
@@ -132,8 +140,10 @@ cd bench/
 
 ### profiler/
 > Concept Profiler 기반 벤치마크
-> Statics2011 Access 승인이 아직 안 나서 MMLU 로 임시 대체함
+> Statics2011 F2011 KC 기준 build
 
+
+#### Old version
 **(1) independent (2) multi-concept 가정**
 
 Preprocessing
@@ -148,3 +158,118 @@ cd profiler/
 ./setup.sh
 ./sweep.sh
 ```
+
+#### Latest version
+`profiler.py build`
+- Generate index from (KC, prompt) pairs
+- Method
+   - `centroid` : per-KC (many prompts) 임베딩 가중합, L2 normalized
+   - `knn_1` : single prompt 임베딩
+
+| Arg | Default | Description |
+|---|---|---|
+| `--encoder` | (required) | `profiler/models/` 하위 폴더 (downlaod by hf) |
+| `--topic-set` | `statics2011-f2011` | 인덱스 파일명: `centroids/<encoder>_<topic-set>.npz` |
+| `--statics-dir` | `$STATICS_DIR` | Statics2011 데이터셋에서 추출한 `problems.jsonl`, `kc_list.csv` 디렉토리 |
+| `--method` | `centroid` | `centroid` / `knn_1` |
+| `--instruction` | none | npz에 기록, `profiler.py run` 에서 재사용 |
+| `--batch-size` | 32 | embedding model batch |
+| `--device` | auto | GPU device |
+
+| Arg | Default | Description |
+|---|---|---|
+| `--encoder` / `--topic-set` | | build와 동일하게 지정 |
+| `--input` / `--output` | (required) | sentence jsonl / profile jsonl |
+| `--field` | `sentence` | `sentence` / `prefixed` |
+| `--instruction` | auto from .npz file | 기록값과 다르면 raise |
+| `--tau` | 0.03 | softmax temperature |
+| `--top-k` | 5 | profile에 기록할 상위 KC 수 |
+| `--batch-size` | 32 | embedding model batch |
+| `--device` | auto | GPU device |
+
+```bash
+cd profiler/
+./setup.sh
+export STATICS_DIR=...   # Statics2011 preprocessing outputs dir
+uv run python profiler.py build --encoder Qwen3-Embedding-0.6B \
+    --topic-set statics2011-f2011-knn --method knn_1 \
+    --instruction <instruction>
+uv run python profiler.py run --encoder Qwen3-Embedding-0.6B \
+    --topic-set statics2011-f2011-knn --input <sents.jsonl> --output <profile.jsonl>
+```
+
+### Pipeline Evaluation (eval.py)
+1. sanity check: in-sample classification
+1. 5-fold test: n>=3 인 KC만 평가
+
+| Group | Method | Description |
+|---|---|---|
+| - | `baseline` | weighted mean + cos centroid |
+| A | `median` | element-wise median |
+| | `trimmed_20` | 초기 centroid와의 cos 하위 20% 제외 후 재평균 |
+| B | `gms` | global mean subtract 후 centroid |
+| C | `hard_neg_10` | c − c_nearest |
+| | `softhard_05` | c − 0.5*c_nearest |
+| | `softhard_03` | c − 0.3*c_nearest |
+| | `multihard_5_05` | c − 0.5*mean(top-5 neighbors) |
+| | `multihard_5_03` | c − 0.3*mean(top-5 neighbors) |
+| D | `knn_1` / `knn_3` / `knn_5` / `knn_7` | training prompt 와의 코사인 유사도 top-k |
+
+#### Instruction Variants
+| Symbol | Instruction |
+|---|---|
+| A | Classify the engineering statics knowledge component corresponding to this problem. |
+| B | Given an engineering statics problem, retrieve the matching knowledge component label. |
+| C | Identify the engineering statics concept used in this problem. |
+| D | Encode the topic of this engineering statics problem. |
+| E | Retrieve semantically similar text to this engineering statics problem. |
+
+### Run The Full Pipeline
+```bash
+export STATICS_DIR=<path-to-statics2011-extractions>
+./pipeline.sh <pdf> <output-prefix> <encoder>
+```
+
+## Experiment Results
+top-n: GT 레이블이 top-n 예측 안에 존재함
+uKC-1: 한 번이라도 top-1 으로 예측한 unique KC 수 (낮으면 collapsed)
+
+Methods
+- knn_1: NN 알고리즘과 동등, centroid 사용하지 않음
+- median: element-wise median 으로 centroid 계산
+- gms: global mean substraction; 전체 프롬프트의 임베딩 평균을 뺌 (anisotropy 완화)
+
+### Top 10 of 5-fold test
+| Instruction | Encoder | Method | top-1 | top-3 | top-5 | uKC top-1 | n |
+|---|---|---|---:|---:|---:|---:|---:|
+| C | Qwen3-Embedding-4B | knn_1 | 0.647 | 0.838 | 0.915 | 34/35 | 235 |
+| B | F2LLM-v2-1.7B | knn_1 | 0.638 | 0.860 | 0.923 | 35/35 | 235 |
+| B | F2LLM-v2-4B | knn_1 | 0.634 | 0.868 | 0.923 | 34/35 | 235 |
+| A | F2LLM-v2-4B | knn_1 | 0.630 | 0.864 | 0.923 | 34/35 | 235 |
+| C | F2LLM-v2-4B | knn_1 | 0.630 | 0.851 | 0.906 | 34/35 | 235 |
+| D | F2LLM-v2-4B | knn_1 | 0.626 | 0.864 | 0.919 | 35/35 | 235 |
+| A | F2LLM-v2-1.7B | knn_1 | 0.621 | 0.834 | 0.911 | 34/35 | 235 |
+| B | Qwen3-Embedding-0.6B | knn_1 | 0.621 | 0.860 | 0.898 | 35/35 | 235 |
+| E | F2LLM-v2-4B | knn_1 | 0.617 | 0.834 | 0.898 | 35/35 | 235 |
+| B | Qwen3-Embedding-4B | knn_1 | 0.617 | 0.860 | 0.915 | 34/35 | 235 |
+
+### Best per Encoder
+| Instruction | Encoder | Method | top-1 | top-3 | top-5 | uKC top-1 | n |
+|---|---|---|---:|---:|---:|---:|---:|
+| C | Qwen3-Embedding-4B | knn_1 | 0.647 | 0.838 | 0.915 | 34/35 | 235 |
+| B | F2LLM-v2-1.7B | knn_1 | 0.638 | 0.860 | 0.923 | 35/35 | 235 |
+| B | F2LLM-v2-4B | knn_1 | 0.634 | 0.868 | 0.923 | 34/35 | 235 |
+| B | Qwen3-Embedding-0.6B | knn_1 | 0.621 | 0.860 | 0.898 | 35/35 | 235 |
+| B | F2LLM-v2-0.6B | median | 0.600 | 0.826 | 0.915 | 34/35 | 235 |
+| E | harrier-oss-v1-0.6b | knn_1 | 0.587 | 0.804 | 0.889 | 33/35 | 235 |
+| A | F2LLM-v2-330M | median | 0.579 | 0.830 | 0.902 | 34/35 | 235 |
+| E | harrier-oss-v1-270m | median | 0.570 | 0.791 | 0.877 | 34/35 | 235 |
+| B | F2LLM-v2-160M | median | 0.562 | 0.796 | 0.881 | 35/35 | 235 |
+
+### Best per Method
+| Instruction | Encoder | Method | top-1 | top-3 | top-5 | uKC top-1 | n |
+|---|---|---|---:|---:|---:|---:|---:|
+| C | Qwen3-Embedding-4B | knn_1 | 0.647 | 0.838 | 0.915 | 34/35 | 235 |
+| C | F2LLM-v2-4B | median | 0.613 | 0.809 | 0.877 | 33/35 | 235 |
+| B | F2LLM-v2-0.6B | gms | 0.591 | 0.826 | 0.889 | 35/35 | 235 |
+| B | F2LLM-v2-4B | baseline | 0.591 | 0.838 | 0.898 | 35/35 | 235 |

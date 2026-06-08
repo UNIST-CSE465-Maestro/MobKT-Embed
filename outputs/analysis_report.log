@@ -1,0 +1,116 @@
+# Analysis Report
+
+- Config: **Qwen3-Embedding-0.6B + inst=B**
+- Date: 2026-06-04T18:09:38+09:00
+- Eligible KCs: 35, test prompts: 235
+
+## Overall (per method)
+
+| Method | top-1 | top-3 | top-5 |
+|---|---:|---:|---:|
+| knn_1 | 0.630 | 0.855 | 0.885 |
+| knn_3 | 0.587 | 0.804 | 0.877 |
+| knn_5 | 0.583 | 0.800 | 0.860 |
+| knn_7 | 0.545 | 0.796 | 0.860 |
+| baseline | 0.583 | 0.809 | 0.881 |
+| median | 0.566 | 0.787 | 0.860 |
+| gms | 0.574 | 0.809 | 0.881 |
+
+## Sample-count strata (top-1)
+
+| Stratum | n_test | knn_1 | knn_3 | knn_5 | knn_7 | baseline | median | gms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| n=3-4 | 44 | 0.455 | 0.409 | 0.477 | 0.500 | 0.477 | 0.500 | 0.500 |
+| n=5-9 | 49 | 0.714 | 0.551 | 0.510 | 0.449 | 0.592 | 0.510 | 0.633 |
+| n>=10 | 142 | 0.655 | 0.655 | 0.641 | 0.592 | 0.613 | 0.606 | 0.577 |
+
+## Margin vs coverage
+
+(margin = top-1 cos - top-2 cos; coverage = fraction of predictions with margin >= threshold)
+
+![margin vs coverage](analysis_margin_coverage.png)
+
+## Margin vs top-1 hit rate
+
+![margin vs hit rate](analysis_margin_hit_rate.png)
+
+### Selected threshold points (coverage / top-1 hit rate)
+
+| Method | margin>=0.05 | margin>=0.10 | margin>=0.20 |
+|---|---|---|---|
+| knn_1 | 0.06 / 1.000 | 0.06 / 1.000 | 0.06 / 1.000 |
+| knn_3 | 0.06 / 0.933 | 0.06 / 0.933 | 0.06 / 0.933 |
+| knn_5 | 0.06 / 0.933 | 0.06 / 0.933 | 0.06 / 0.933 |
+| knn_7 | 0.07 / 0.875 | 0.07 / 0.875 | 0.07 / 0.875 |
+| baseline | 0.01 / 1.000 | 0.01 / 1.000 | 0.01 / 1.000 |
+| median | 0.02 / 1.000 | 0.02 / 1.000 | 0.02 / 1.000 |
+| gms | 0.24 / 0.786 | 0.24 / 0.786 | 0.24 / 0.786 |
+
+## Cascade evaluation
+
+(fallback chain: stricter stage first, accept if margin >= threshold; else next stage. last stage = unconditional fallback)
+
+| Cascade | overall top-1 hit rate | per-stage usage / hit rate |
+|---|---:|---|
+| knn3@0.10 -> knn1 | 0.626 | knn_3@0.10: n=46 (20%), hit=0.826 ; knn_1@0.00: n=189 (80%), hit=0.577 |
+| knn7@0.10 -> knn1 | 0.621 | knn_7@0.10: n=52 (22%), hit=0.788 ; knn_1@0.00: n=183 (78%), hit=0.574 |
+| baseline@0.10 -> knn1 | 0.634 | baseline@0.10: n=20 (9%), hit=0.900 ; knn_1@0.00: n=215 (91%), hit=0.609 |
+| median@0.10 -> knn1 | 0.634 | median@0.10: n=27 (11%), hit=0.852 ; knn_1@0.00: n=208 (89%), hit=0.606 |
+| gms@0.10 -> knn1 | 0.617 | gms@0.10: n=119 (51%), hit=0.723 ; knn_1@0.00: n=116 (49%), hit=0.509 |
+| knn1@0.10 -> baseline | 0.596 | knn_1@0.10: n=47 (20%), hit=0.851 ; baseline@0.00: n=188 (80%), hit=0.532 |
+| knn1@0.10 -> median | 0.596 | knn_1@0.10: n=47 (20%), hit=0.851 ; median@0.00: n=188 (80%), hit=0.532 |
+| baseline@0.10 -> knn3@0.05 -> knn1 | 0.634 | baseline@0.10: n=20 (9%), hit=0.900 ; knn_3@0.05: n=70 (30%), hit=0.786 ; knn_1@0.00: n=145 (62%), hit=0.524 |
+| median@0.10 -> knn3@0.05 -> knn1 | 0.634 | median@0.10: n=27 (11%), hit=0.852 ; knn_3@0.05: n=63 (27%), hit=0.778 ; knn_1@0.00: n=145 (62%), hit=0.531 |
+
+Baselines (no cascade):
+
+| Method | top-1 hit rate |
+|---|---:|
+| knn_1 | 0.630 |
+| knn_3 | 0.587 |
+| knn_5 | 0.583 |
+| knn_7 | 0.545 |
+| baseline | 0.583 |
+| median | 0.566 |
+| gms | 0.574 |
+
+## Per-KC accuracy (KNN_1 only, sorted by acc)
+
+| KC | n_prompts | n_evals | acc | top wrong pred | n_wrong |
+|---|---:|---:|---:|---|---:|
+| replace_forces_in_opposite_sense_with_force_and_couple | 4 | 4 | 0.00 | moving_force_to_general_point | 1 |
+| judge_equilibrium_qualitatively | 3 | 3 | 0.00 | couple_related_to_forces | 1 |
+| replace_forces_in_same_sense_with_one_force | 3 | 3 | 0.00 | replace_general_loads_with_force_and_couple | 1 |
+| recognize_knowns_vs_unknowns | 4 | 4 | 0.25 | judge_equilibrium_qualitatively | 1 |
+| find_angle_given_components | 3 | 3 | 0.33 | replace_general_loads_with_force_and_couple | 1 |
+| find_net_force_for_linear_distribution | 3 | 3 | 0.33 | find_net_force_position_for_linear_distribution | 1 |
+| find_net_force_position_for_linear_distribution | 3 | 3 | 0.33 | simple_step | 1 |
+| recognize_conditions_for_full_equivalence | 3 | 3 | 0.33 | replace_forces_in_opposite_sense_with_force_and_couple | 1 |
+| simple_step | 17 | 17 | 0.35 | resolve_into_components | 3 |
+| equivalence_of_couples | 6 | 6 | 0.50 | recognize_equivalence_of_translated_forces | 3 |
+| replace_general_loads_with_single_force | 4 | 4 | 0.50 | interpret_equation | 1 |
+| rotation_sense_of_force | 13 | 13 | 0.54 | find_moment_arm | 3 |
+| resolve_into_components | 11 | 11 | 0.55 | replace_general_loads_with_force_and_couple | 3 |
+| represent_interaction_contacting_body | 14 | 14 | 0.57 | represent_interaction_cord | 3 |
+| find_linear_force_per_length | 5 | 5 | 0.60 | recognize_knowns_vs_unknowns | 1 |
+| represent_interaction_cord | 16 | 16 | 0.62 | represent_interaction_contacting_body | 3 |
+| recognize_equivalence_of_translated_forces | 6 | 6 | 0.67 | equivalence_of_couples | 1 |
+| centroid_of_composite_area | 3 | 3 | 0.67 | find_symmetry_plane | 1 |
+| identify_centroid | 3 | 3 | 0.67 | find_symmetry_plane | 1 |
+| moment_sign_sense_relation | 10 | 10 | 0.70 | rotation_sense_of_force | 1 |
+| moving_force_perpendicular_to_line_of_action | 10 | 10 | 0.70 | replace_general_loads_with_force_and_couple | 1 |
+| replace_general_loads_with_force_and_couple | 14 | 14 | 0.71 | replace_general_loads_with_single_force | 1 |
+| find_symmetry_plane | 7 | 7 | 0.71 | interpret_equation | 2 |
+| couple_related_to_forces | 8 | 8 | 0.75 | moving_force_to_general_point | 1 |
+| couple_represents_net_zero_force | 18 | 18 | 0.78 | moving_force_perpendicular_to_line_of_action | 3 |
+| interpret_equation | 9 | 9 | 0.78 | rotation_sense_of_force | 1 |
+| find_moment_arm | 10 | 10 | 0.80 | resolve_into_components | 1 |
+| represent_interaction_pin_connection | 5 | 5 | 0.80 | statics_problem_force_and_moment | 1 |
+| identify_interaction | 24 | 24 | 0.83 | body_draw_force_on | 3 |
+| body_draw_force_on | 12 | 12 | 0.83 | represent_interaction_contacting_body | 2 |
+| moving_force_to_general_point | 6 | 6 | 0.83 | couple_related_to_forces | 1 |
+| represent_interaction_spring | 16 | 16 | 0.94 | body_draw_force_on | 1 |
+| motion_dependence_on_force | 4 | 4 | 1.00 | - | 0 |
+| recognize_equivalence_from_motion | 4 | 4 | 1.00 | - | 0 |
+| statics_problem_force_and_moment | 3 | 3 | 1.00 | - | 0 |
+
